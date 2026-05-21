@@ -1,17 +1,87 @@
-# falacomigo
+# Fala Comigo
 
-A new Flutter project.
+Aplicativo Flutter para transcricao de voz em texto, com foco em portugues do Brasil (`pt_BR`).
 
-## Getting Started
+## Visao Geral
 
-This project is a starting point for a Flutter application.
+O app permite iniciar e parar a captacao de voz e mostra a transcricao em tempo real na tela.
 
-A few resources to get you started if this is your first Flutter project:
+Principais comportamentos:
+- Solicita permissao de microfone em tempo de execucao.
+- Inicia reconhecimento de fala com resultados parciais.
+- Tenta reiniciar automaticamente a escuta quando o Android interrompe o listener.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Stack Tecnologica
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter (SDK Dart ^3.11.5)
+- speech_to_text
+- permission_handler
+
+## Estrutura Relevante
+
+- `lib/main.dart`: app principal, UI e logica de reconhecimento de voz.
+- `docs/DOCUMENTACAO.md`: documentacao tecnica detalhada e analise do codigo.
+- `test/widget_test.dart`: teste de widget (atualmente desatualizado em relacao a UI real).
+
+## Como Executar
+
+### 1. Instalar dependencias
+
+```bash
+flutter pub get
+```
+
+### 2. Rodar em modo debug
+
+```bash
+flutter run
+```
+
+## Permissoes Necessarias
+
+### Android
+
+Verifique se existe esta permissao em `android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+```
+
+### iOS
+
+Verifique se existe descricao de uso de microfone em `ios/Runner/Info.plist`:
+
+- Chave: `NSMicrophoneUsageDescription`
+
+## Como Usar
+
+1. Abra o app.
+2. Toque em **Falar** para iniciar a captacao.
+3. Fale normalmente; a transcricao aparecera no campo de texto.
+4. Toque em **Parar** para interromper.
+
+## Estado Atual de Testes
+
+Resultado mais recente:
+- `flutter test`: falhou.
+
+Motivo:
+- O teste atual ainda valida um contador padrao do template Flutter, mas a interface foi substituida pela tela de transcricao de voz.
+
+## Limitacoes Conhecidas
+
+- O `TextEditingController` e recriado a cada `build`.
+- O callback de erro do reconhecimento (`onError`) nao exibe feedback para o usuario.
+- O projeto ainda nao possui testes aderentes ao fluxo de reconhecimento de fala.
+
+## Melhorias Recomendadas
+
+- Refatorar controller para ser persistente no estado e descartar em `dispose`.
+- Exibir mensagens de erro amigaveis na interface.
+- Atualizar os testes de widget para refletir a tela atual.
+- Separar logica de speech em uma camada de servico para facilitar manutencao e testes.
+
+## Documentacao Completa
+
+Para detalhes tecnicos completos, consulte:
+- `docs/DOCUMENTACAO.md`

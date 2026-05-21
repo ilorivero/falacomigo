@@ -27,13 +27,14 @@ class SpeechPage extends StatefulWidget {
 
 class _SpeechPageState extends State<SpeechPage> {
   late stt.SpeechToText _speech;
+  late TextEditingController _textController;
   bool _isListening = false;
-  String _text = "";
 
   @override
   void initState() {
     super.initState();
     _speech = stt.SpeechToText();
+    _textController = TextEditingController();
   }
 
   /// Reinicia a escuta sempre que o Android parar sozinho
@@ -45,7 +46,10 @@ class _SpeechPageState extends State<SpeechPage> {
       pauseFor: const Duration(seconds: 30),
       onResult: (result) {
         setState(() {
-          _text = result.recognizedWords;
+          _textController.text = result.recognizedWords;
+          _textController.selection = TextSelection.fromPosition(
+            TextPosition(offset: _textController.text.length),
+          );
         });
       },
     );
@@ -88,6 +92,13 @@ class _SpeechPageState extends State<SpeechPage> {
   }
 
   @override
+  void dispose() {
+    _speech.stop();
+    _textController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Fala Comigo")),
@@ -97,7 +108,7 @@ class _SpeechPageState extends State<SpeechPage> {
           children: [
             TextField(
               maxLines: 6,
-              controller: TextEditingController(text: _text),
+              controller: _textController,
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 labelText: "Transcrição",
